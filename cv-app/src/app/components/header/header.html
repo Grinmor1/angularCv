@@ -1,0 +1,111 @@
+<mat-card class="header-card">
+  <mat-card-content>
+    @if (!isEditing()) {
+      <div class="view-mode">
+        <div class="header-main">
+          <h1 class="name">{{ personalInfo.name }}</h1>
+          @if (personalInfo.title) {
+            <h2 class="title">{{ personalInfo.title }}</h2>
+          }
+        </div>
+
+        <div class="contact-info">
+          @if (personalInfo.email) {
+            <div class="contact-item">
+              <mat-icon>email</mat-icon>
+              <a [href]="'mailto:' + personalInfo.email">{{ personalInfo.email }}</a>
+            </div>
+          }
+          @if (personalInfo.phone) {
+            <div class="contact-item">
+              <mat-icon>phone</mat-icon>
+              <span>{{ personalInfo.phone }}</span>
+            </div>
+          }
+          @if (personalInfo.location) {
+            <div class="contact-item">
+              <mat-icon>location_on</mat-icon>
+              <span>{{ personalInfo.location }}</span>
+            </div>
+          }
+          @if (personalInfo.linkedin) {
+            <div class="contact-item">
+              <mat-icon>link</mat-icon>
+              <a [href]="personalInfo.linkedin" target="_blank">LinkedIn</a>
+            </div>
+          }
+          @if (personalInfo.github) {
+            <div class="contact-item">
+              <mat-icon>code</mat-icon>
+              <a [href]="personalInfo.github" target="_blank">GitHub</a>
+            </div>
+          }
+          @if (personalInfo.website) {
+            <div class="contact-item">
+              <mat-icon>language</mat-icon>
+              <a [href]="personalInfo.website" target="_blank">Website</a>
+            </div>
+          }
+        </div>
+
+        <button mat-fab extended color="primary" class="edit-btn" (click)="startEdit()">
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+      </div>
+    } @else {
+      <div class="edit-mode">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput [(ngModel)]="editedInfo().name" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Title</mat-label>
+          <input matInput [(ngModel)]="editedInfo().title">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" [(ngModel)]="editedInfo().email">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Phone</mat-label>
+          <input matInput [(ngModel)]="editedInfo().phone">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Location</mat-label>
+          <input matInput [(ngModel)]="editedInfo().location">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>LinkedIn URL</mat-label>
+          <input matInput [(ngModel)]="editedInfo().linkedin">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>GitHub URL</mat-label>
+          <input matInput [(ngModel)]="editedInfo().github">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Website URL</mat-label>
+          <input matInput [(ngModel)]="editedInfo().website">
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="saveEdit()">
+            <mat-icon>save</mat-icon>
+            Save
+          </button>
+          <button mat-raised-button (click)="cancelEdit()">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+          </button>
+        </div>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,107 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>work</mat-icon>
+      Work Experience
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-accordion>
+      @for (exp of experience; track exp.id) {
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <strong>{{ exp.position }}</strong>
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ exp.company }} | {{ exp.startDate }} - {{ exp.endDate }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+          @if (editingId() === exp.id) {
+            <div class="edit-mode">
+              <mat-form-field appearance="outline">
+                <mat-label>Position</mat-label>
+                <input matInput [(ngModel)]="editedExperience()!.position">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Company</mat-label>
+                <input matInput [(ngModel)]="editedExperience()!.company">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Location</mat-label>
+                <input matInput [(ngModel)]="editedExperience()!.location">
+              </mat-form-field>
+
+              <div class="date-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Start Date</mat-label>
+                  <input matInput [(ngModel)]="editedExperience()!.startDate">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>End Date</mat-label>
+                  <input matInput [(ngModel)]="editedExperience()!.endDate">
+                </mat-form-field>
+              </div>
+
+              <div class="description-section">
+                <h4>Responsibilities & Achievements</h4>
+                @for (desc of editedExperience()!.description; track $index) {
+                  <div class="description-item">
+                    <mat-form-field appearance="outline">
+                      <mat-label>Description {{ $index + 1 }}</mat-label>
+                      <input
+                        matInput
+                        [value]="desc"
+                        (input)="updateDescriptionLine($index, $any($event.target).value)">
+                    </mat-form-field>
+                    <button mat-icon-button color="warn" (click)="removeDescriptionLine($index)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </div>
+                }
+                <button mat-stroked-button (click)="addDescriptionLine()">
+                  <mat-icon>add</mat-icon>
+                  Add Description Line
+                </button>
+              </div>
+
+              <div class="actions">
+                <button mat-raised-button color="primary" (click)="saveEdit()">
+                  <mat-icon>save</mat-icon>
+                  Save
+                </button>
+                <button mat-raised-button (click)="cancelEdit()">
+                  <mat-icon>cancel</mat-icon>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          } @else {
+            <div class="view-mode">
+              <div class="exp-header">
+                <div>
+                  <h3>{{ exp.position }}</h3>
+                  <p class="company">{{ exp.company }} | {{ exp.location }}</p>
+                  <p class="date">{{ exp.startDate }} - {{ exp.endDate }}</p>
+                </div>
+                <button mat-icon-button color="primary" (click)="startEdit(exp)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              </div>
+
+              <ul class="description-list">
+                @for (desc of exp.description; track $index) {
+                  <li>{{ desc }}</li>
+                }
+              </ul>
+            </div>
+          }
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </mat-card-content>
+</mat-card>

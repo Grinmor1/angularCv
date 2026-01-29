@@ -1,0 +1,124 @@
+.header-card {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+
+  ::ng-deep .mat-mdc-card-content {
+    padding: 32px;
+  }
+}
+
+.view-mode {
+  position: relative;
+
+  .header-main {
+    margin-bottom: 24px;
+
+    .name {
+      font-size: 48px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: white;
+    }
+
+    .title {
+      font-size: 24px;
+      font-weight: 400;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      a {
+        color: white;
+        text-decoration: none;
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      span {
+        color: white;
+      }
+    }
+  }
+
+  .edit-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+.edit-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  mat-form-field {
+    width: 100%;
+
+    ::ng-deep {
+      .mat-mdc-text-field-wrapper {
+        background-color: white;
+      }
+
+      .mat-mdc-form-field-focus-overlay {
+        background-color: white;
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-card ::ng-deep .mat-mdc-card-content {
+    padding: 24px 16px;
+  }
+
+  .view-mode {
+    .header-main .name {
+      font-size: 32px;
+    }
+
+    .header-main .title {
+      font-size: 18px;
+    }
+
+    .edit-btn {
+      position: static;
+      margin-top: 24px;
+      width: 100%;
+    }
+  }
+
+  .edit-mode .actions {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}

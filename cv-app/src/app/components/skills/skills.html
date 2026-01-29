@@ -1,0 +1,61 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>code</mat-icon>
+      Skills
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    @if (!isEditing()) {
+      <div class="view-mode">
+        <mat-chip-set>
+          @for (skill of skills; track skill) {
+            <mat-chip>{{ skill }}</mat-chip>
+          }
+        </mat-chip-set>
+
+        <button mat-fab extended color="primary" class="edit-btn" (click)="startEdit()">
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+      </div>
+    } @else {
+      <div class="edit-mode">
+        <div class="add-skill">
+          <mat-form-field appearance="outline">
+            <mat-label>Add New Skill</mat-label>
+            <input
+              matInput
+              [(ngModel)]="newSkill"
+              (keyup.enter)="addSkill()"
+              placeholder="e.g., Angular, TypeScript">
+          </mat-form-field>
+          <button mat-raised-button color="accent" (click)="addSkill()">
+            <mat-icon>add</mat-icon>
+            Add
+          </button>
+        </div>
+
+        <mat-chip-set>
+          @for (skill of editedSkills(); track $index) {
+            <mat-chip [removable]="true" (removed)="removeSkill($index)">
+              {{ skill }}
+              <mat-icon matChipRemove>cancel</mat-icon>
+            </mat-chip>
+          }
+        </mat-chip-set>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="saveEdit()">
+            <mat-icon>save</mat-icon>
+            Save
+          </button>
+          <button mat-raised-button (click)="cancelEdit()">
+            <mat-icon>cancel</mat-icon>
+            Cancel
+          </button>
+        </div>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

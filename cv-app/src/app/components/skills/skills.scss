@@ -1,0 +1,92 @@
+mat-card {
+  margin-bottom: 24px;
+}
+
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 500;
+
+  mat-icon {
+    color: #667eea;
+  }
+}
+
+.view-mode {
+  position: relative;
+
+  mat-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .edit-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+.edit-mode {
+  .add-skill {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+
+    mat-form-field {
+      flex: 1;
+    }
+
+    button {
+      margin-top: 8px;
+    }
+  }
+
+  mat-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 768px) {
+  .view-mode .edit-btn {
+    position: static;
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  .edit-mode {
+    .add-skill {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+        margin-top: 0;
+      }
+    }
+
+    .actions {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

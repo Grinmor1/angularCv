@@ -1,0 +1,136 @@
+mat-card {
+  margin-bottom: 24px;
+}
+
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 500;
+
+  mat-icon {
+    color: #667eea;
+  }
+}
+
+mat-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.view-mode {
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .company {
+      margin: 0 0 4px 0;
+      color: rgba(0, 0, 0, 0.7);
+      font-weight: 500;
+    }
+
+    .date {
+      margin: 0;
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 14px;
+    }
+  }
+
+  .description-list {
+    margin: 0;
+    padding-left: 20px;
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.edit-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  .date-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .description-section {
+    h4 {
+      margin: 16px 0 8px 0;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .description-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+
+      mat-form-field {
+        flex: 1;
+      }
+    }
+
+    > button {
+      margin-top: 8px;
+    }
+  }
+
+  .actions {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .view-mode .exp-header {
+    flex-direction: column;
+
+    button {
+      align-self: flex-end;
+    }
+  }
+
+  .edit-mode {
+    .date-row {
+      grid-template-columns: 1fr;
+    }
+
+    .actions {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

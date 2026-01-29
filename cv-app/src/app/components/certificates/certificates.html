@@ -1,0 +1,67 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>verified</mat-icon>
+      Certificates
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-list>
+      @for (cert of certificates; track cert.id) {
+        <mat-list-item>
+          @if (editingId() === cert.id) {
+            <div class="edit-mode">
+              <mat-form-field appearance="outline">
+                <mat-label>Certificate Name</mat-label>
+                <input matInput [(ngModel)]="editedCertificate()!.name">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Issuer</mat-label>
+                <input matInput [(ngModel)]="editedCertificate()!.issuer">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Date</mat-label>
+                <input matInput [(ngModel)]="editedCertificate()!.date">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Credential URL (optional)</mat-label>
+                <input matInput [(ngModel)]="editedCertificate()!.credentialUrl">
+              </mat-form-field>
+
+              <div class="actions">
+                <button mat-raised-button color="primary" (click)="saveEdit()">
+                  <mat-icon>save</mat-icon>
+                  Save
+                </button>
+                <button mat-raised-button (click)="cancelEdit()">
+                  <mat-icon>cancel</mat-icon>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          } @else {
+            <div class="view-mode">
+              <mat-icon matListItemIcon>workspace_premium</mat-icon>
+              <div matListItemTitle class="cert-title">{{ cert.name }}</div>
+              <div matListItemLine class="cert-details">
+                {{ cert.issuer }} | {{ cert.date }}
+                @if (cert.credentialUrl) {
+                  <a [href]="cert.credentialUrl" target="_blank" class="cert-link">
+                    View Credential
+                  </a>
+                }
+              </div>
+              <button mat-icon-button matListItemMeta color="primary" (click)="startEdit(cert)">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+          }
+        </mat-list-item>
+        <mat-divider></mat-divider>
+      }
+    </mat-list>
+  </mat-card-content>
+</mat-card>

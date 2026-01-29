@@ -1,0 +1,93 @@
+mat-card {
+  margin-bottom: 24px;
+}
+
+mat-card-header {
+  margin-bottom: 16px;
+}
+
+mat-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 500;
+
+  mat-icon {
+    color: #667eea;
+  }
+}
+
+mat-list-item {
+  height: auto !important;
+  padding: 16px 0;
+
+  .view-mode {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .edu-title {
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .edu-details {
+      color: rgba(0, 0, 0, 0.7);
+      margin-top: 4px;
+    }
+
+    .edu-date {
+      color: rgba(0, 0, 0, 0.6);
+      font-size: 14px;
+      margin-top: 2px;
+    }
+
+    .edu-description {
+      color: rgba(0, 0, 0, 0.6);
+      margin-top: 8px;
+      font-style: italic;
+    }
+  }
+
+  .edit-mode {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0;
+
+    mat-form-field {
+      width: 100%;
+    }
+
+    .date-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      justify-content: flex-end;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-mode {
+    .date-row {
+      grid-template-columns: 1fr !important;
+    }
+
+    .actions {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

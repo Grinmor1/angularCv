@@ -1,0 +1,82 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      <mat-icon>school</mat-icon>
+      Education
+    </mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <mat-list>
+      @for (edu of education; track edu.id) {
+        <mat-list-item>
+          @if (editingId() === edu.id) {
+            <div class="edit-mode">
+              <mat-form-field appearance="outline">
+                <mat-label>Degree</mat-label>
+                <input matInput [(ngModel)]="editedEducation()!.degree">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Institution</mat-label>
+                <input matInput [(ngModel)]="editedEducation()!.institution">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Location</mat-label>
+                <input matInput [(ngModel)]="editedEducation()!.location">
+              </mat-form-field>
+
+              <div class="date-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Start Date</mat-label>
+                  <input matInput [(ngModel)]="editedEducation()!.startDate">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>End Date</mat-label>
+                  <input matInput [(ngModel)]="editedEducation()!.endDate">
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Description (optional)</mat-label>
+                <textarea matInput rows="3" [(ngModel)]="editedEducation()!.description"></textarea>
+              </mat-form-field>
+
+              <div class="actions">
+                <button mat-raised-button color="primary" (click)="saveEdit()">
+                  <mat-icon>save</mat-icon>
+                  Save
+                </button>
+                <button mat-raised-button (click)="cancelEdit()">
+                  <mat-icon>cancel</mat-icon>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          } @else {
+            <div class="view-mode">
+              <mat-icon matListItemIcon>menu_book</mat-icon>
+              <div matListItemTitle class="edu-title">{{ edu.degree }}</div>
+              <div matListItemLine class="edu-details">
+                {{ edu.institution }} | {{ edu.location }}
+              </div>
+              <div matListItemLine class="edu-date">
+                {{ edu.startDate }} - {{ edu.endDate }}
+              </div>
+              @if (edu.description) {
+                <div matListItemLine class="edu-description">
+                  {{ edu.description }}
+                </div>
+              }
+              <button mat-icon-button matListItemMeta color="primary" (click)="startEdit(edu)">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </div>
+          }
+        </mat-list-item>
+        <mat-divider></mat-divider>
+      }
+    </mat-list>
+  </mat-card-content>
+</mat-card>
